@@ -1,0 +1,51 @@
+{
+  "name": "galactic-music",
+  "productName": "Galactic Music",
+  "version": "2.1.0",
+  "description": "Galactic Music - Standalone Desktop App by Galixity Services Group",
+  "author": "Galixity Services Group",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.galixity.galacticmusic",
+    "productName": "Galactic Music",
+    "copyright": "Copyright (C) 2026 Galixity Services Group",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/galactic-music.ico",
+      "artifactName": "GalacticMusic-Setup-Windows.exe",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Galactic Music",
+      "installerIcon": "assets/galactic-music.ico",
+      "uninstallerIcon": "assets/galactic-music.ico",
+      "runAfterFinish": true
+    }
+  }
+}
