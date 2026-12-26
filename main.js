@@ -9,8 +9,6 @@ const { spawn } = require("child_process");
 
 const APP_URL = "https://music.galixity.org/music/player";
 const DOWNLOADS_API = "https://music.galixity.org/music/api/downloads";
-const PINNED_HOSTS = new Set(["173.212.249.56", "10.0.0.198"]);
-const PINNED_CERT_SHA256 = "FFAA035EFE3BA35AFC73A4327A49C161B82522F85CA5DE383A66DC4FDF880A19";
 const CURRENT_VERSION_CODE = 27;
 const DISCORD_CLIENT_ID = "1512878159014400120";
 
@@ -254,7 +252,7 @@ function createWindow() {
 
   // Handle OAuth / external links cleanly
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.includes("music.galixity.org") || url.includes("173.212.249.56") || url.includes("10.0.0.198") || url.includes("discord.com") || url.includes("accounts.google.com")) {
+    if (url.includes("music.galixity.org") || url.includes("discord.com") || url.includes("accounts.google.com")) {
       mainWindow.loadURL(url);
       return { action: "deny" };
     }
@@ -274,29 +272,6 @@ app.on("second-instance", () => {
     if (mainWindow.isMinimized()) mainWindow.restore();
     mainWindow.focus();
   }
-});
-
-// Strict TLS certificate pinning for direct raw-IP connection (173.212.249.56 / 10.0.0.198)
-app.on("certificate-error", (event, webContents, url, error, certificate, callback) => {
-  try {
-    const u = new URL(url);
-    if (PINNED_HOSTS.has(u.hostname) && certificate && certificate.data) {
-      const der = Buffer.from(
-        certificate.data
-          .replace(/-----BEGIN CERTIFICATE-----/g, "")
-          .replace(/-----END CERTIFICATE-----/g, "")
-          .replace(/\s+/g, ""),
-        "base64"
-      );
-      const fp = crypto.createHash("sha256").update(der).digest("hex").toUpperCase();
-      if (fp === PINNED_CERT_SHA256) {
-        event.preventDefault();
-        callback(true);
-        return;
-      }
-    }
-  } catch {}
-  callback(false);
 });
 
 app.whenReady().then(() => {
