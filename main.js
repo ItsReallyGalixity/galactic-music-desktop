@@ -10,7 +10,7 @@ const { spawn } = require("child_process");
 const APP_URL = "https://music.galixity.org/music/player";
 const DOWNLOADS_API = "https://music.galixity.org/music/api/downloads";
 const CURRENT_VERSION_CODE = 27;
-const DISCORD_CLIENT_ID = "1512878159014400120";
+const DISCORD_CLIENT_ID = process.env.GALACTIC_DISCORD_CLIENT_ID || "";
 
 // Proper Windows taskbar & Volume Mixer identity
 app.setName("Galactic Music");
@@ -44,6 +44,7 @@ class DiscordIpcBridge {
   }
 
   async _connect() {
+    if (!this.clientId) return false;
     if (this.connected && this.socket && !this.socket.destroyed) return true;
     this.disconnect();
     for (let i = 0; i < 10; i++) {
